@@ -1,0 +1,29 @@
+symcount: 9
+
+spring:
+  application:
+    name: UrlShorter
+  docker:
+    compose:
+      enabled: true
+      skip.in-tests: true
+      lifecycle-management: start-only
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    validate-on-migrate: true
+  datasource:
+    url: jdbc:postgresql://localhost:5432/shortener
+    username: shortener
+    password: secret
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  profiles:
+    active: postgres
+
