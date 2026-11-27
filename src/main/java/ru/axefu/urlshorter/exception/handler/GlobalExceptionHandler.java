@@ -4,9 +4,9 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
-import ru.axefu.urlshorter.exception.IllegalUrlException;
 import ru.axefu.urlshorter.exception.LinkNotFoundException;
 
+import java.net.URISyntaxException;
 import java.util.Map;
 
 @RestControllerAdvice
@@ -17,8 +17,8 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.NOT_FOUND).build();
     }
 
-    @ExceptionHandler(IllegalUrlException.class)
-    public ResponseEntity<?> handleIllegalUrl(IllegalUrlException exception) {
+    @ExceptionHandler(URISyntaxException.class)
+    public ResponseEntity<?> handleIllegalUrl(URISyntaxException exception) {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(Map.of("message", exception.getMessage()));
     }
 

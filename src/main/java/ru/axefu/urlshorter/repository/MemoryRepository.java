@@ -1,6 +1,5 @@
 package ru.axefu.urlshorter.repository;
 
-import org.springframework.context.annotation.Primary;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Repository;
 import ru.axefu.urlshorter.dto.Link;
