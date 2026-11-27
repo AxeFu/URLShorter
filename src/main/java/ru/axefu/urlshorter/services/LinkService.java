@@ -2,6 +2,7 @@ package ru.axefu.urlshorter.services;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import ru.axefu.urlshorter.component.ShortCodeGenerator;
 import ru.axefu.urlshorter.dto.CreateLinkResponse;
 import ru.axefu.urlshorter.dto.Link;
@@ -25,10 +26,15 @@ public class LinkService {
 
     public CreateLinkResponse create(String originalUrl) {
         String code = generator.generate(originalUrl, symcount);
+        String shortUrl = ServletUriComponentsBuilder
+                .fromCurrentContextPath()
+                .pathSegment("r", code)
+                .build()
+                .toUriString();
         CreateLinkResponse response = new CreateLinkResponse(
                 code,
                 originalUrl,
-                "http://localhost:8080/r/" + code
+                shortUrl
         );
         storage.insertIfAbsent(Link.fromResponse(response));
         return response;
